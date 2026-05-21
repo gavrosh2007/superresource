@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HM&SR — Встреча профессионалов</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HM&SR">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#e8491d">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #e8eef2;
+            position: relative;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            filter: blur(0px) brightness(1);
+            transition: background-image 1.2s ease-in-out;
+        }
+        
+        .bg-layer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,240,0.15);
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        header {
+            background: rgba(255, 255, 245, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border: 1px solid rgba(232, 73, 29, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.6);
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            color: #e8491d;
+            text-shadow: 0 1px 4px rgba(255,255,200,0.8);
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #3a3a4a;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 245, 0.55);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(232, 73, 29, 0.2);
+            color: #2c2c3a;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #e8491d;
+            color: white;
+            border-color: #e8491d;
+            transform: translateY(-2px);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 245, 0.55);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(232, 73, 29, 0.2);
+            color: #2c2c3a;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .lang-btn.active {
+            background: #e8491d;
+            color: white;
+            border-color: #e8491d;
+        }
+
+        .install-area {
+            text-align: center;
+            margin: 0.5rem 0 1.8rem;
+        }
+
+        .pwa-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e8491d;
+            transition: transform 0.1s;
+        }
+
+        .pwa-icon-btn:active {
+            transform: scale(0.96);
+        }
+
+        .pwa-icon-btn img {
+            width: 96px;
+            height: 96px;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .hero {
+            background: rgba(255, 255, 250, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            color: #e8491d;
+            text-shadow: 0 1px 4px rgba(255,255,200,0.6);
+        }
+
+        .hero p {
+            color: #2c2c3a;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            color: #e8491d;
+            margin: 1rem 0 0.8rem;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(255,255,200,0.5);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .object-card {
+            background: rgba(255, 255, 250, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 1.2rem;
+            transition: 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+            border-left: 5px solid #e8491d;
+            color: #1a1a2a;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .object-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 250, 0.7);
+            border-color: rgba(232, 73, 29, 0.4);
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-card {
+            background: rgba(255, 255, 250, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 1.8rem;
+            margin: 1.8rem 0;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 24px rgba(0,0,0,0.04);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 28px;
+            border: 1px solid rgba(232, 73, 29, 0.25);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            color: #1a1a2a;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #e8491d;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn {
+            background: rgba(255, 255, 250, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(232, 73, 29, 0.3);
+            color: #2c2c3a;
+            padding: 0.7rem 1.4rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #e8491d;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #c73b12;
+            transform: translateY(-2px);
+        }
+
+        .distance-badge {
+            background: rgba(232, 73, 29, 0.12);
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(232, 73, 29, 0.3);
+            color: #1a1a2a;
+        }
+
+        .chatbot-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 340px;
+            background: rgba(255, 255, 250, 0.96);
+            backdrop-filter: blur(24px);
+            border-radius: 32px;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            display: none;
+            flex-direction: column;
+            z-index: 200;
+        }
+
+        .chat-header {
+            background: #e8491d;
+            padding: 0.8rem 1rem;
+            border-radius: 32px 32px 0 0;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chat-messages {
+            height: 260px;
+            overflow-y: auto;
+            padding: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid rgba(232, 73, 29, 0.2);
+            padding: 0.6rem;
+            gap: 8px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(232, 73, 29, 0.2);
+            border-radius: 32px;
+            padding: 0.6rem 1rem;
+        }
+
+        .open-chat-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #e8491d;
+            border-radius: 60px;
+            width: 56px;
+            height: 56px;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            color: white;
+            z-index: 199;
+            border: 1px solid rgba(255,255,200,0.5);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.7rem;
+            color: #5a5a6e;
+            font-weight: 500;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .chatbot-widget {
+                width: 90%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-layer" id="bgLayer"></div>
+<div class="container">
+    <header>
+        <div class="logo"><h1>HM&SR</h1><p>place to meet</p></div>
+        <div class="nav-links">
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <button class="nav-btn" data-nav="feed">📋 Лента</button>
+            <button class="nav-btn" data-nav="create">➕ Создать</button>
+            <button class="nav-btn" data-nav="profile">👤 Профиль</button>
+        </div>
+    </header>
+    <div class="install-area"><button id="pwaInstallIcon" class="pwa-icon-btn"><img src="icon-192x192.png" width="96" height="96" alt="app"><span id="pwaBtnText">Установить приложение</span></button></div>
+
+    <div id="ru-content" class="lang-content active">
+        <div class="hero"><h1>Встреча профессионалов</h1><p>Геолокация. Честные контракты. Помощь AI</p></div>
+        <div id="feedSection"><h2 class="section-title">📌 Объявления рядом</h2><div id="feedList" class="cards-grid">Загрузка...</div></div>
+        <div id="createSection" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">📝 Новое объявление</h3><div class="form-group"><input type="text" id="adTitle" placeholder="Заголовок"></div><div class="form-group"><textarea id="adDesc" rows="2" placeholder="Описание, условия..."></textarea></div><div class="form-group"><input type="text" id="adCompany" placeholder="Компания / Имя"></div><div class="form-group"><select id="adType"><option value="job">🔹 Ищу сотрудника</option><option value="resume">🔸 Ищу работу</option></select></div><div class="form-group"><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="isPaid"> 📢 Платное объявление (выше в ленте)</label></div><button id="publishBtn" class="btn btn-primary">Опубликовать</button></div></div>
+        <div id="profileSection" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">👤 Мои данные</h3><div id="profileInfo"></div><button id="logoutBtn" class="btn">Выйти</button></div></div>
+    </div>
+    <div id="en-content" class="lang-content">
+        <div class="hero"><h1>Where professionals meet</h1><p>Geolocation • Smart contracts • AI assistant</p></div>
+        <div id="feedSectionEn"><h2 class="section-title">📌 Feed nearby</h2><div id="feedListEn" class="cards-grid">Loading...</div></div>
+        <div id="createSectionEn" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">📝 New post</h3><div class="form-group"><input type="text" id="adTitleEn" placeholder="Title"></div><div class="form-group"><textarea id="adDescEn" rows="2" placeholder="Description..."></textarea></div><div class="form-group"><input type="text" id="adCompanyEn" placeholder="Company/Name"></div><div class="form-group"><select id="adTypeEn"><option value="job">🔹 Hiring</option><option value="resume">🔸 Looking for job</option></select></div><div class="form-group"><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="isPaidEn"> 📢 Boost (top feed)</label></div><button id="publishBtnEn" class="btn btn-primary">Publish</button></div></div>
+        <div id="profileSectionEn" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">👤 My profile</h3><div id="profileInfoEn"></div><button id="logoutBtnEn" class="btn">Logout</button></div></div>
+    </div>
+    <footer>© 2025 HM&SR • Smart contracts (Polygon/SKALE demo) • AI matching</footer>
+</div>
+<div class="open-chat-btn" id="openChatBtn">💬</div>
+<div class="chatbot-widget" id="chatbotWidget"><div class="chat-header"><span>🤖 HR-бот</span><span id="closeChatBtn" style="cursor:pointer;">✖️</span></div><div class="chat-messages" id="chatMessages"><div>👋 Привет! Я помогу найти работу или сотрудника. Расскажи, кого ищешь?</div></div><div class="chat-input-area"><input type="text" id="chatInput" placeholder="Напиши..."><button id="chatSendBtn">➤</button></div></div>
+
+<script>
+    // ГЛОБАЛЬНОЕ СОСТОЯНИЕ
+    let currentUser = JSON.parse(localStorage.getItem('hm_sr_user')) || null;
+    let ads = JSON.parse(localStorage.getItem('hm_sr_ads')) || [];
+    let currentLang = 'ru';
+    let userLocation = null;
+    let deferredPrompt;
+
+    // ДЕМО-ДАННЫЕ (если пусто)
+    if (ads.length === 0) {
+        ads = [
+            { id: 1, title: "Ищем архитектора-дизайнера", desc: "Опыт работы в Revit, SketchUp. Проекты жилых интерьеров. Гибкий график, удаленка.", company: "HM&AD Studio", type: "job", isPaid: true, userId: "demo@hmsr.com", lat: 55.751244, lng: 37.618423, createdAt: Date.now() - 3600000 },
+            { id: 2, title: "Frontend разработчик (React)", desc: "Создание PWA, интеграция с блокчейн-контрактами. Знание Web3.js приветствуется.", company: "TechStart", type: "job", isPaid: true, userId: "demo@hmsr.com", lat: 55.755864, lng: 37.617698, createdAt: Date.now() - 7200000 },
+            { id: 3, title: "Ищу работу: Project Manager", desc: "Сертификация PMP, опыт в IT и строительстве. Готов к релокации.", company: "Алексей С.", type: "resume", isPaid: false, userId: "demo@hmsr.com", lat: 55.747293, lng: 37.618385, createdAt: Date.now() - 10800000 },
+            { id: 4, title: "HR-специалист в агентство", desc: "Подбор персонала в IT и креативные индустрии. Зарплата + бонусы.", company: "StaffMatch", type: "job", isPaid: false, userId: "demo@hmsr.com", lat: 55.758699, lng: 37.619212, createdAt: Date.now() - 14400000 }
+        ];
+        localStorage.setItem('hm_sr_ads', JSON.stringify(ads));
+    }
+
+    // ГЕОЛОКАЦИЯ
+    function getLocation() {
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(pos => {
+                userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                localStorage.setItem('hm_sr_location', JSON.stringify(userLocation));
+                renderFeed();
+            }, err => console.warn("geo error", err));
+        }
+    }
+
+    // ВСПОМОГАТЕЛЬНЫЕ
+    function distance(lat1, lon1, lat2, lon2) {
+        let R = 6371;
+        let dLat = (lat2 - lat1) * Math.PI / 180;
+        let dLon = (lon2 - lon1) * Math.PI / 180;
+        let a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+        let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return (R * c).toFixed(1);
+    }
+
+    function escapeHtml(str) { 
+        if(!str) return ''; 
+        return str.replace(/[&<>]/g, function(m){
+            if(m==='&') return '&amp;'; 
+            if(m==='<') return '&lt;'; 
+            if(m==='>') return '&gt;'; 
+            return m;
+        }); 
+    }
+
+    // ОБЪЯВЛЕНИЯ
+    function publishAd(title, desc, company, type, isPaid) {
+        if (!currentUser) { alert(currentLang === 'ru' ? "Авторизуйтесь" : "Login first"); return false; }
+        
+        let location = userLocation || { lat: 55.751244, lng: 37.618423 };
+        let newAd = {
+            id: Date.now(),
+            title, desc, company, type,
+            isPaid: !!isPaid,
+            userId: currentUser.email,
+            lat: location.lat,
+            lng: location.lng,
+            createdAt: Date.now()
+        };
+        ads.push(newAd);
+        localStorage.setItem('hm_sr_ads', JSON.stringify(ads));
+        renderFeed();
+        return true;
+    }
+
+    function renderFeed() {
+        let container = currentLang === 'ru' ? document.getElementById('feedList') : document.getElementById('feedListEn');
+        if (!container) return;
+        let sorted = [...ads].sort((a,b) => (b.isPaid - a.isPaid) || (b.createdAt - a.createdAt));
+        if (userLocation) {
+            sorted.forEach(ad => { ad.dist = distance(userLocation.lat, userLocation.lng, ad.lat, ad.lng); });
+        } else {
+            sorted.forEach(ad => { ad.dist = null; });
+        }
+        
+        if (sorted.length === 0) { 
+            container.innerHTML = '<div class="object-card">' + (currentLang === 'ru' ? 'Нет объявлений. Создайте первое!' : 'No posts. Create first!') + '</div>'; 
+            return; 
+        }
+        
+        container.innerHTML = sorted.map(ad => `
+            <div class="object-card">
+                <strong>${escapeHtml(ad.title)}</strong><br>
+                ${escapeHtml(ad.desc)}<br>
+                🏢 ${escapeHtml(ad.company)}<br>
+                <span class="distance-badge">📍 ${ad.dist ? ad.dist + ' км' : (currentLang === 'ru' ? 'локация определена' : 'location set')}</span>
+                ${ad.isPaid ? '<span style="color:#e8491d; margin-left:8px;">⭐ ' + (currentLang === 'ru' ? 'Платное' : 'Boosted') + '</span>' : ''}
+                <div style="font-size:0.7rem; margin-top:6px;">${ad.type === 'job' ? (currentLang === 'ru' ? '🔹 Вакансия' : '🔹 Job') : (currentLang === 'ru' ? '🔸 Резюме' : '🔸 Resume')}</div>
+            </div>
+        `).join('');
+    }
+
+    // АВТОРИЗАЦИЯ
+    function showAuthModal() {
+        let email = prompt(currentLang === 'ru' ? "Введите email для входа/регистрации:" : "Enter email to login/register:");
+        if (email && email.includes('@')) {
+            currentUser = { email, role: 'user' };
+            localStorage.setItem('hm_sr_user', JSON.stringify(currentUser));
+            alert(currentLang === 'ru' ? `Добро пожаловать, ${email}` : `Welcome, ${email}`);
+            getLocation();
+            renderFeed();
+            showSection('feed');
+            updateProfileInfo();
+        } else if(email) {
+            alert(currentLang === 'ru' ? "Некорректный email" : "Invalid email");
+            showAuthModal();
+        }
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('hm_sr_user');
+        renderFeed();
+        showSection('feed');
+        updateProfileInfo();
+        showAuthModal();
+    }
+
+    function updateProfileInfo() {
+        let profileDiv = currentLang === 'ru' ? document.getElementById('profileInfo') : document.getElementById('profileInfoEn');
+        if (profileDiv) {
+            if (currentUser) {
+                profileDiv.innerHTML = `<strong>${currentUser.email}</strong><br>${currentLang === 'ru' ? 'Роль: Соискатель/Работодатель' : 'Role: Applicant/Employer'}<br>📍 ${currentLang === 'ru' ? 'Геолокация включена' : 'Geolocation enabled'}`;
+            } else {
+                profileDiv.innerHTML = currentLang === 'ru' ? "Не авторизован. Нажмите Выйти и войдите заново." : "Not logged in. Click Logout and login again.";
+            }
+        }
+    }
+
+    // НАВИГАЦИЯ
+    function showSection(section) {
+        document.getElementById('feedSection').style.display = section === 'feed' ? 'block' : 'none';
+        document.getElementById('createSection').style.display = section === 'create' ? 'block' : 'none';
+        document.getElementById('profileSection').style.display = section === 'profile' ? 'block' : 'none';
+        if (currentLang === 'en') {
+            document.getElementById('feedSectionEn').style.display = section === 'feed' ? 'block' : 'none';
+            document.getElementById('createSectionEn').style.display = section === 'create' ? 'block' : 'none';
+            document.getElementById('profileSectionEn').style.display = section === 'profile' ? 'block' : 'none';
+        }
+        updateProfileInfo();
+    }
+
+    // ЧАТ-БОТ
+    function botResponse(message) {
+        let lower = message.toLowerCase();
+        if (lower.includes('вакансия') || lower.includes('работ') || lower.includes('job')) return "🔍 Поиск вакансий в вашем регионе. Уточните сферу? (IT, строительство, дизайн)";
+        if (lower.includes('сотрудник') || lower.includes('найти') || lower.includes('hire')) return "📢 Разместите платное объявление — оно будет выше в ленте.";
+        if (lower.includes('зарплата') || lower.includes('salary')) return "💰 Рекомендуем указать вилку зарплат. Умный контракт на Polygon зафиксирует условия автоматически.";
+        if (lower.includes('блокчейн') || lower.includes('blockchain')) return "⛓️ Смарт-контракты на SKALE (zero gas). Депозит, испытательный срок — всё в блокчейне.";
+        return "🤖 Я помогу найти работу или кадры. Попробуйте уточнить: вакансия, сотрудник, зарплата или блокчейн.";
+    }
+    
+    function addBotMessage(text, isUser = false) {
+        let container = document.getElementById('chatMessages');
+        let msgDiv = document.createElement('div');
+        msgDiv.style.textAlign = isUser ? 'right' : 'left';
+        msgDiv.style.background = isUser ? '#e8491d' : 'rgba(0,0,0,0.06)';
+        msgDiv.style.color = isUser ? 'white' : '#1a1a2a';
+        msgDiv.style.padding = '8px 14px';
+        msgDiv.style.borderRadius = '24px';
+        msgDiv.style.margin = '6px 0';
+        msgDiv.style.maxWidth = '85%';
+        msgDiv.style.display = 'inline-block';
+        msgDiv.innerText = text;
+        let wrapper = document.createElement('div');
+        wrapper.style.display = 'flex';
+        wrapper.style.justifyContent = isUser ? 'flex-end' : 'flex-start';
+        wrapper.appendChild(msgDiv);
+        container.appendChild(wrapper);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    // PWA
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById('pwaInstallIcon')?.addEventListener('click', async () => { 
+        if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt = null; } 
+        else alert(currentLang === 'ru' ? 'Chrome: ⋮ → Установить приложение' : 'Chrome: ⋮ → Install app'); 
+    });
+
+    // ЯЗЫК
+    function setLanguage(lang) {
+        currentLang = lang;
+        if (lang === 'ru') {
+            document.getElementById('ru-content').classList.add('active');
+            document.getElementById('en-content').classList.remove('active');
+        } else {
+            document.getElementById('ru-content').classList.remove('active');
+            document.getElementById('en-content').classList.add('active');
+        }
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.dataset.lang === lang) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        document.getElementById('pwaBtnText').innerText = lang === 'ru' ? 'Установить приложение' : 'Install app';
+        
+        // Обновляем текст кнопок навигации
+        const navBtns = document.querySelectorAll('.nav-btn');
+        if (navBtns[0]) navBtns[0].innerText = lang === 'ru' ? '📋 Лента' : '📋 Feed';
+        if (navBtns[1]) navBtns[1].innerText = lang === 'ru' ? '➕ Создать' : '➕ Create';
+        if (navBtns[2]) navBtns[2].innerText = lang === 'ru' ? '👤 Профиль' : '👤 Profile';
+        
+        renderFeed();
+        showSection('feed');
+        updateProfileInfo();
+    }
+    
+    // ИНИЦИАЛИЗАЦИЯ
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', (e) => showSection(e.target.dataset.nav)));
+    document.getElementById('logoutBtn')?.addEventListener('click', logout);
+    document.getElementById('logoutBtnEn')?.addEventListener('click', logout);
+    
+    if (!currentUser) {
+        showAuthModal();
+    } else {
+        getLocation();
+    }
+    
+    setLanguage('ru');
+    
+    // ПУБЛИКАЦИЯ
+    document.getElementById('publishBtn')?.addEventListener('click', () => {
+        if (!currentUser) { showAuthModal(); return; }
+        let title = document.getElementById('adTitle').value;
+        let desc = document.getElementById('adDesc').value;
+        let company = document.getElementById('adCompany').value;
+        let type = document.getElementById('adType').value;
+        let paid = document.getElementById('isPaid').checked;
+        if(title && desc && company) { 
+            publishAd(title, desc, company, type, paid); 
+            document.getElementById('adTitle').value=''; 
+            document.getElementById('adDesc').value=''; 
+            document.getElementById('adCompany').value=''; 
+            alert(currentLang === 'ru' ? '✅ Опубликовано!' : '✅ Published!');
+            showSection('feed');
+        } else alert(currentLang === 'ru' ? "Заполните поля" : "Fill fields");
+    });
+    
+    document.getElementById('publishBtnEn')?.addEventListener('click', () => {
+        if (!currentUser) { showAuthModal(); return; }
+        let title = document.getElementById('adTitleEn').value;
+        let desc = document.getElementById('adDescEn').value;
+        let company = document.getElementById('adCompanyEn').value;
+        let type = document.getElementById('adTypeEn').value;
+        let paid = document.getElementById('isPaidEn').checked;
+        if(title && desc && company) { 
+            publishAd(title, desc, company, type, paid); 
+            document.getElementById('adTitleEn').value=''; 
+            document.getElementById('adDescEn').value=''; 
+            document.getElementById('adCompanyEn').value=''; 
+            alert('Published!');
+            showSection('feed');
+        } else alert("Fill fields");
+    });
+    
+    // ЧАТ
+    const chatWidget = document.getElementById('chatbotWidget');
+    document.getElementById('openChatBtn').onclick = () => chatWidget.style.display = 'flex';
+    document.getElementById('closeChatBtn').onclick = () => chatWidget.style.display = 'none';
+    document.getElementById('chatSendBtn').onclick = () => {
+        let input = document.getElementById('chatInput');
+        let msg = input.value.trim();
+        if(!msg) return;
+        addBotMessage(msg, true);
+        setTimeout(() => addBotMessage(botResponse(msg), false), 400);
+        input.value = '';
+    };
+    document.getElementById('chatInput').addEventListener('keypress', (e) => {
+        if(e.key === 'Enter') document.getElementById('chatSendBtn').click();
+    });
+    
+    // ФОН
+    const backgrounds = ['bg1.jpg', 'bg2.jpg', 'bg3.jpg', 'bg4.jpg', 'bg5.jpg'];
+    document.getElementById('bgLayer').style.backgroundImage = `url(${backgrounds[Math.floor(Math.random() * backgrounds.length)]})`;
+    
+    // SERVICE WORKER
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(e => console.warn); }
+    
+    renderFeed();
+</script>
+</body>
+</html>

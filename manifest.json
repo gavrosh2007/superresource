@@ -1,0 +1,14 @@
+{
+  "name": "HM&SR Place to meet",
+  "short_name": "HM&SR",
+  "id": "hmsr-2025-06",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "theme_color": "#e8491d",
+  "background_color": "#0b0f1c",
+  "icons": [
+    { "src": "icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

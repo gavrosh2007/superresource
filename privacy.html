@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; padding: 2rem; max-width: 900px; margin: 0 auto; background: #f5f5f0; color: #1a1a1a; }
+        h1 { color: #e8491d; }
+        h2 { color: #333; margin-top: 1.5rem; }
+        .lang-switch { text-align: right; margin-bottom: 1rem; }
+        .lang-btn { background: #e8491d; color: white; border: none; padding: 0.3rem 0.8rem; margin: 0 0.2rem; cursor: pointer; border-radius: 20px; }
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+        footer { margin-top: 2rem; font-size: 0.8rem; color: #666; text-align: center; border-top: 1px solid #ddd; padding-top: 1rem; }
+        a { color: #e8491d; }
+    </style>
+</head>
+<body>
+    <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <!-- РУССКАЯ ВЕРСИЯ -->
+    <div id="ru-content" class="lang-content active">
+        <h1>Политика конфиденциальности</h1>
+        <p><strong>Владелец сайта:</strong> Andriy Gavrylenko<br>
+        <strong>Email:</strong> <a href="mailto:gavrosh2007@gmail.com">gavrosh2007@gmail.com</a><br>
+        <strong>Юрисдикция:</strong> Республика Кипр / Европейский Союз</p>
+
+        <h2>1. Для посетителей сайта</h2>
+        <p><strong>Какие данные собираются:</strong><br>
+        Сайт не собирает личные данные автоматически. Техническая информация (IP-адрес, тип браузера, устройство) обрабатывается хостинг-провайдером для обеспечения работы сайта и защиты от атак. Эта информация не передаётся третьим лицам.</p>
+        <p><strong>Файлы cookie:</strong><br>
+        Используются только технические cookie (сохранение языка, настроек). Рекламные и трекинговые cookie не используются.</p>
+        <p><strong>Формы связи (если есть):</strong><br>
+        Данные, отправленные через формы (имя, email, сообщение), используются только для ответа на запрос и не передаются третьим лицам.</p>
+
+        <h2>2. Для кандидатов / апликантов</h2>
+        <p><strong>Какие данные собираются при приёме на работу:</strong><br>
+        Имя, контакты, резюме, информация об образовании и опыте работы.</p>
+        <p><strong>Цель сбора:</strong><br>
+        Рассмотрение кандидатуры, проведение собеседований, принятие решения о найме.</p>
+        <p><strong>Хранение:</strong><br>
+        Данные кандидатов хранятся не дольше 6 месяцев после завершения процесса найма, если кандидат не дал письменное согласие на включение в кадровый резерв.</p>
+        <p><strong>Права кандидатов:</strong><br>
+        Вы имеете право запросить удаление ваших данных в любой момент. Для этого свяжитесь по email: <a href="mailto:gavrosh2007@gmail.com">gavrosh2007@gmail.com</a></p>
+
+        <h2>3. Ваши права (GDPR)</h2>
+        <p>Вы имеете право на доступ к вашим данным, их исправление или удаление. Для запросов используйте email: <a href="mailto:gavrosh2007@gmail.com">gavrosh2007@gmail.com</a></p>
+        <p><em>Дата последнего обновления: 16 мая 2026 г.</em></p>
+    </div>
+
+    <!-- АНГЛИЙСКАЯ ВЕРСИЯ -->
+    <div id="en-content" class="lang-content">
+        <h1>Privacy Policy</h1>
+        <p><strong>Owner:</strong> Andriy Gavrylenko<br>
+        <strong>Email:</strong> <a href="mailto:gavrosh2007@gmail.com">gavrosh2007@gmail.com</a><br>
+        <strong>Jurisdiction:</strong> Republic of Cyprus / European Union</p>
+
+        <h2>1. For website visitors</h2>
+        <p><strong>What data is collected:</strong><br>
+        The site does not automatically collect personal data. Technical information (IP address, browser type, device) is processed by the hosting provider for site operation and security. This information is not shared with third parties.</p>
+        <p><strong>Cookies:</strong><br>
+        Only technical cookies are used (saving language, settings). No advertising or tracking cookies are used.</p>
+        <p><strong>Contact forms (if any):</strong><br>
+        Data submitted via forms (name, email, message) is used only to respond to inquiries and is not shared with third parties.</p>
+
+        <h2>2. For job applicants / candidates</h2>
+        <p><strong>What data is collected during recruitment:</strong><br>
+        Name, contact details, resume, education and work experience information.</p>
+        <p><strong>Purpose of collection:</strong><br>
+        Reviewing applications, conducting interviews, making hiring decisions.</p>
+        <p><strong>Storage period:</strong><br>
+        Candidate data is stored for no longer than 6 months after the recruitment process ends, unless the candidate gives written consent to be included in the talent pool.</p>
+        <p><strong>Candidate rights:</strong><br>
+        You have the right to request deletion of your data at any time. Contact: <a href="mailto:gavrosh2007@gmail.com">gavrosh2007@gmail.com</a></p>
+
+        <h2>3. Your rights (GDPR)</h2>
+        <p>You have the right to access, correct, or delete your data. For requests, use email: <a href="mailto:gavrosh2007@gmail.com">gavrosh2007@gmail.com</a></p>
+        <p><em>Last updated: May 16, 2026</em></p>
+    </div>
+
+    <footer>
+        <p><a href="/">← На главную / Back to home</a></p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.dataset.lang;
+                document.getElementById('ru-content').classList.toggle('active', lang === 'ru');
+                document.getElementById('en-content').classList.toggle('active', lang === 'en');
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            });
+        });
+    </script>
+</body>
+</html>
