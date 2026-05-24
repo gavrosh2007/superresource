@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>HM&SR — Встреча профессионалов</title>
+    <title>HM&SR — Два стола</title>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192x192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,381 +12,66 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#e8491d">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            background: #e8eef2;
-            position: relative;
-        }
-
-        .bg-layer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            z-index: -2;
-            filter: blur(0px) brightness(1);
-            transition: background-image 1.2s ease-in-out;
-        }
-        
-        .bg-layer::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255,255,240,0.15);
-            pointer-events: none;
-        }
-
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1.5rem;
-        }
-
-        header {
-            background: rgba(255, 255, 245, 0.45);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            padding: 0.8rem 1.8rem;
-            border-radius: 60px;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            border: 1px solid rgba(232, 73, 29, 0.25);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.6);
-        }
-
-        .logo h1 {
-            font-size: 1.9rem;
-            color: #e8491d;
-            text-shadow: 0 1px 4px rgba(255,255,200,0.8);
-            letter-spacing: 1px;
-            font-weight: 700;
-        }
-
-        .logo p {
-            font-size: 0.7rem;
-            color: #3a3a4a;
-            letter-spacing: 1px;
-            font-weight: 500;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 0.8rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-btn {
-            background: rgba(255, 255, 245, 0.55);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(232, 73, 29, 0.2);
-            color: #2c2c3a;
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .nav-btn:hover {
-            background: #e8491d;
-            color: white;
-            border-color: #e8491d;
-            transform: translateY(-2px);
-        }
-
-        .lang-switch {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .lang-btn {
-            background: rgba(255, 255, 245, 0.55);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(232, 73, 29, 0.2);
-            color: #2c2c3a;
-            padding: 0.3rem 0.9rem;
-            border-radius: 30px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .lang-btn.active {
-            background: #e8491d;
-            color: white;
-            border-color: #e8491d;
-        }
-
-        .install-area {
-            text-align: center;
-            margin: 0.5rem 0 1.8rem;
-        }
-
-        .pwa-icon-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.3rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #e8491d;
-            transition: transform 0.1s;
-        }
-
-        .pwa-icon-btn:active {
-            transform: scale(0.96);
-        }
-
-        .pwa-icon-btn img {
-            width: 96px;
-            height: 96px;
-            border-radius: 18px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            border: 1px solid rgba(255,255,255,0.5);
-        }
-
-        .hero {
-            background: rgba(255, 255, 250, 0.4);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 48px;
-            padding: 2rem;
-            text-align: center;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255,255,255,0.6);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255,255,255,0.8);
-        }
-
-        .hero h1 {
-            font-size: 2.2rem;
-            color: #e8491d;
-            text-shadow: 0 1px 4px rgba(255,255,200,0.6);
-        }
-
-        .hero p {
-            color: #2c2c3a;
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-
-        .section-title {
-            font-size: 1.7rem;
-            color: #e8491d;
-            margin: 1rem 0 0.8rem;
-            text-align: center;
-            font-weight: 600;
-            text-shadow: 0 1px 2px rgba(255,255,200,0.5);
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .object-card {
-            background: rgba(255, 255, 250, 0.45);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 32px;
-            padding: 1.2rem;
-            transition: 0.25s ease;
-            border: 1px solid rgba(255,255,255,0.6);
-            border-left: 5px solid #e8491d;
-            color: #1a1a2a;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-        }
-
-        .object-card:hover {
-            transform: translateY(-4px);
-            background: rgba(255, 255, 250, 0.7);
-            border-color: rgba(232, 73, 29, 0.4);
-            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.08);
-        }
-
-        .form-card {
-            background: rgba(255, 255, 250, 0.45);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 40px;
-            padding: 1.8rem;
-            margin: 1.8rem 0;
-            border: 1px solid rgba(255,255,255,0.6);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 8px 24px rgba(0,0,0,0.04);
-        }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border-radius: 28px;
-            border: 1px solid rgba(232, 73, 29, 0.25);
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(4px);
-            color: #1a1a2a;
-            font-size: 0.95rem;
-            transition: 0.2s;
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: #e8491d;
-            outline: none;
-            background: rgba(255, 255, 255, 0.9);
-        }
-
-        .btn {
-            background: rgba(255, 255, 250, 0.7);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(232, 73, 29, 0.3);
-            color: #2c2c3a;
-            padding: 0.7rem 1.4rem;
-            border-radius: 40px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-
-        .btn-primary {
-            background: #e8491d;
-            color: white;
-            border: none;
-        }
-
-        .btn-primary:hover {
-            background: #c73b12;
-            transform: translateY(-2px);
-        }
-
-        .distance-badge {
-            background: rgba(232, 73, 29, 0.12);
-            border-radius: 40px;
-            padding: 0.2rem 0.8rem;
-            font-size: 0.7rem;
-            display: inline-block;
-            margin-top: 0.5rem;
-            border: 1px solid rgba(232, 73, 29, 0.3);
-            color: #1a1a2a;
-        }
-
-        .chatbot-widget {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 340px;
-            background: rgba(255, 255, 250, 0.96);
-            backdrop-filter: blur(24px);
-            border-radius: 32px;
-            border: 1px solid rgba(255,255,255,0.7);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-            display: none;
-            flex-direction: column;
-            z-index: 200;
-        }
-
-        .chat-header {
-            background: #e8491d;
-            padding: 0.8rem 1rem;
-            border-radius: 32px 32px 0 0;
-            font-weight: bold;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .chat-messages {
-            height: 260px;
-            overflow-y: auto;
-            padding: 0.8rem;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .chat-input-area {
-            display: flex;
-            border-top: 1px solid rgba(232, 73, 29, 0.2);
-            padding: 0.6rem;
-            gap: 8px;
-        }
-
-        .chat-input-area input {
-            flex: 1;
-            background: rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(232, 73, 29, 0.2);
-            border-radius: 32px;
-            padding: 0.6rem 1rem;
-        }
-
-        .open-chat-btn {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: #e8491d;
-            border-radius: 60px;
-            width: 56px;
-            height: 56px;
-            font-size: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-            color: white;
-            z-index: 199;
-            border: 1px solid rgba(255,255,200,0.5);
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 3rem;
-            font-size: 0.7rem;
-            color: #5a5a6e;
-            font-weight: 500;
-        }
-
-        @media (max-width: 700px) {
-            .container {
-                padding: 1rem;
-            }
-            .chatbot-widget {
-                width: 90%;
-                right: 5%;
-            }
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; }
+        body { min-height: 100vh; background: #e8eef2; position: relative; }
+        .bg-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; z-index: -2; }
+        .bg-layer::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,240,0.15); pointer-events: none; }
+        .container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
+        header { background: rgba(255,255,245,0.45); backdrop-filter: blur(16px); border-radius: 60px; padding: 0.8rem 1.8rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border: 1px solid rgba(232,73,29,0.25); }
+        .logo h1 { font-size: 1.9rem; color: #e8491d; font-weight: 700; }
+        .logo p { font-size: 0.7rem; color: #3a3a4a; }
+        .nav-links { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+        .nav-btn { background: rgba(255,255,245,0.45); border: 1px solid rgba(232,73,29,0.2); padding: 0.5rem 1.2rem; border-radius: 40px; cursor: pointer; transition: 0.2s; font-weight: 500; }
+        .nav-btn-light { background: rgba(255,255,245,0.65); }
+        .nav-btn-medium { background: rgba(255,255,245,0.45); }
+        .nav-btn:hover { background: #e8491d; color: white; }
+        .lang-btn { background: rgba(255,255,245,0.55); border: 1px solid rgba(232,73,29,0.2); padding: 0.3rem 0.9rem; border-radius: 30px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+        .lang-btn.active { background: #e8491d; color: white; }
+        .install-area { text-align: center; margin: 0.5rem 0 1.8rem; }
+        .pwa-icon-btn { background: none; border: none; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 0.3rem; font-weight: 600; color: #e8491d; }
+        .pwa-icon-btn img { width: 96px; height: 96px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+        .hero { background: rgba(255,255,250,0.4); backdrop-filter: blur(20px); border-radius: 48px; padding: 2rem; text-align: center; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2.2rem; color: #e8491d; }
+        .section-title { font-size: 1.7rem; color: #e8491d; margin: 1rem 0 0.8rem; text-align: center; font-weight: 600; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+        .glass-card { background: rgba(255,255,250,0.45); backdrop-filter: blur(16px); border-radius: 32px; padding: 1.2rem; border-left: 5px solid #e8491d; transition: 0.2s; }
+        .glass-card-light { background: rgba(255,255,250,0.6); }
+        .glass-card-dark { background: rgba(255,255,250,0.35); }
+        .search-panel { background: rgba(255,255,250,0.4); backdrop-filter: blur(16px); border-radius: 48px; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.6); }
+        .search-panel h3 { margin-bottom: 0.5rem; color: #2c2c3a; }
+        .search-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+        .search-icon-btn { background: rgba(255,255,245,0.8); border: 1px solid rgba(232,73,29,0.3); border-radius: 60px; padding: 0.6rem 1.2rem; cursor: pointer; font-size: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; transition: 0.2s; }
+        .search-icon-btn:hover { background: #e8491d; color: white; }
+        .form-card { background: rgba(255,255,250,0.45); backdrop-filter: blur(20px); border-radius: 40px; padding: 1.8rem; margin: 1.8rem 0; }
+        .form-group { margin-bottom: 1.2rem; }
+        input, textarea, select { width: 100%; padding: 0.8rem 1rem; border-radius: 28px; border: 1px solid rgba(232,73,29,0.25); background: rgba(255,255,255,0.7); }
+        .btn { background: rgba(255,255,250,0.7); border: 1px solid rgba(232,73,29,0.3); padding: 0.7rem 1.4rem; border-radius: 40px; cursor: pointer; font-weight: 500; transition: 0.2s; }
+        .btn-primary { background: #e8491d; color: white; border: none; }
+        .btn-primary:hover { background: #c73b12; transform: translateY(-2px); }
+        .two-columns { display: flex; flex-direction: column; gap: 2rem; }
+        @media (min-width: 1000px) { .two-columns { flex-direction: row; align-items: stretch; } .two-columns > div { flex: 1; } }
+        .empty-stool { background: rgba(255,255,250,0.3); backdrop-filter: blur(12px); border-radius: 48px; border: 2px dashed rgba(232,73,29,0.5); padding: 2rem; text-align: center; transition: 0.2s; cursor: pointer; min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.8rem; }
+        .empty-stool:hover { background: rgba(255,255,250,0.6); border-color: #e8491d; }
+        .contract-note { background: rgba(0,0,0,0.05); border-radius: 28px; padding: 1rem; margin-top: 1rem; font-size: 0.85rem; }
+        .photo-preview { width: 80px; height: 80px; border-radius: 40px; object-fit: cover; margin-top: 8px; border: 1px solid #e8491d; }
+        .camera-modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .camera-box { background: #000; padding: 1rem; border-radius: 32px; }
+        .chatbot-widget { position: fixed; bottom: 24px; right: 24px; width: 340px; background: rgba(255,255,250,0.96); backdrop-filter: blur(24px); border-radius: 32px; display: none; flex-direction: column; z-index: 200; }
+        .chat-header { background: #e8491d; padding: 0.8rem; border-radius: 32px 32px 0 0; color: white; display: flex; justify-content: space-between; }
+        .chat-messages { height: 260px; overflow-y: auto; padding: 0.8rem; }
+        .chat-input-area { display: flex; border-top: 1px solid rgba(0,0,0,0.1); padding: 0.6rem; gap: 0.5rem; }
+        .open-chat-btn { position: fixed; bottom: 24px; right: 24px; background: #e8491d; width: 56px; height: 56px; border-radius: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; font-size: 28px; z-index: 199; }
+        footer { text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.1); font-size: 0.85rem; color: #5a5a6e; }
+        footer a { color: #e8491d; text-decoration: none; margin: 0 0.3rem; }
+        footer a:hover { text-decoration: underline; }
+        .page { display: none; }
+        .page.active { display: block; }
+        @media (max-width:700px){ .chatbot-widget { width: 90%; right: 5%; } .container { padding: 1rem; } }
     </style>
 </head>
 <body>
 <div class="bg-layer" id="bgLayer"></div>
-<div class="container">
+<div class="container" id="mainContainer" style="display:none;">
     <header>
         <div class="logo"><h1>HM&SR</h1><p>place to meet</p></div>
         <div class="nav-links">
@@ -394,314 +79,619 @@
                 <button class="lang-btn" data-lang="ru">RU</button>
                 <button class="lang-btn" data-lang="en">EN</button>
             </div>
-            <button class="nav-btn" data-nav="feed">📋 Лента</button>
-            <button class="nav-btn" data-nav="create">➕ Создать</button>
-            <button class="nav-btn" data-nav="profile">👤 Профиль</button>
+            <button class="nav-btn nav-btn-light" id="navFeedBtn">📋 Лента</button>
+            <button class="nav-btn nav-btn-medium" id="navTwoTablesBtn">📝 Два стола</button>
         </div>
     </header>
-    <div class="install-area"><button id="pwaInstallIcon" class="pwa-icon-btn"><img src="icon-192x192.png" width="96" height="96" alt="app"><span id="pwaBtnText">Установить приложение</span></button></div>
+    <div class="install-area">
+        <button id="pwaInstallIcon" class="pwa-icon-btn"><img src="icon-192x192.png" width="96" height="96"><span id="pwaBtnText">Установить приложение</span></button>
+        <div id="pwaInstruction" style="font-size:0.7rem; margin-top:4px; opacity:0.7;"></div>
+    </div>
 
-    <div id="ru-content" class="lang-content active">
-        <div class="hero"><h1>Встреча профессионалов</h1><p>Геолокация. Честные контракты. Помощь AI</p></div>
-        <div id="feedSection"><h2 class="section-title">📌 Объявления рядом</h2><div id="feedList" class="cards-grid">Загрузка...</div></div>
-        <div id="createSection" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">📝 Новое объявление</h3><div class="form-group"><input type="text" id="adTitle" placeholder="Заголовок"></div><div class="form-group"><textarea id="adDesc" rows="2" placeholder="Описание, условия..."></textarea></div><div class="form-group"><input type="text" id="adCompany" placeholder="Компания / Имя"></div><div class="form-group"><select id="adType"><option value="job">🔹 Ищу сотрудника</option><option value="resume">🔸 Ищу работу</option></select></div><div class="form-group"><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="isPaid"> 📢 Платное объявление (выше в ленте)</label></div><button id="publishBtn" class="btn btn-primary">Опубликовать</button></div></div>
-        <div id="profileSection" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">👤 Мои данные</h3><div id="profileInfo"></div><button id="logoutBtn" class="btn">Выйти</button></div></div>
+    <!-- СТРАНИЦА 1: ЛЕНТА -->
+    <div id="pageFeed" class="page active">
+        <div class="hero">
+            <h1 id="heroTitle">Встреча профессионалов</h1>
+            <p id="heroSub">Геолокация. Смарт‑контракты на месяц. Подбор пар</p>
+        </div>
+
+        <!-- Поиск работы -->
+        <div class="search-panel">
+            <h3 id="searchJobTitle">🔍 Поиск работы</h3>
+            <p id="searchJobExample" style="font-size:0.9rem; opacity:0.8;">Пример: уборка, управление, разработка</p>
+            <div class="search-row">
+                <button class="search-icon-btn" id="searchJobBtn">🔎 Найти работу</button>
+                <span id="searchJobHint" style="font-size:0.75rem;">по ключевым словам</span>
+            </div>
+        </div>
+
+        <!-- Поиск сотрудника -->
+        <div class="search-panel">
+            <h3 id="searchEmployeeTitle">💼 Поиск сотрудника</h3>
+            <p id="searchEmployeeExample" style="font-size:0.9rem; opacity:0.8;">Пример: водитель, программист, дизайнер</p>
+            <div class="search-row">
+                <button class="search-icon-btn" id="searchEmployeeBtn">🔎 Найти сотрудника</button>
+                <span id="searchEmployeeHint" style="font-size:0.75rem;">по ключевым словам</span>
+            </div>
+        </div>
+
+        <!-- Автоматический подбор -->
+        <div class="search-panel">
+            <h3 id="autoMatchTitle">🧩 Автоматический подбор специалиста</h3>
+            <p id="autoMatchDesc" style="font-size:0.9rem; opacity:0.8;">Подбор пары по профессии, локации, зарплате (разница до 1000€)</p>
+            <div class="search-row">
+                <button class="search-icon-btn" id="autoMatchBtn">🤝 Найти пару</button>
+            </div>
+        </div>
+
+        <!-- 8 карточек-заглушек -->
+        <div id="placeholderGrid" class="cards-grid"></div>
+
+        <!-- Результаты поиска / подбора -->
+        <div id="resultsContainer" style="margin-top: 2rem;">
+            <h2 class="section-title" id="resultsTitle" style="display:none;">📌 Результаты</h2>
+            <div id="resultsList" class="cards-grid"></div>
+        </div>
+
+        <!-- Кнопка сброса результатов -->
+        <div style="text-align:center; margin-top:1rem;">
+            <button id="resetSearchBtn" class="btn">🔄 Сбросить</button>
+        </div>
+
+        <div class="contract-note" id="smartContractNote">💡 Смарт‑контракт: пара на месяц. Если работа не выполнена — минимальная зарплата по закону. При согласии сторон — автоматическое продление.</div>
     </div>
-    <div id="en-content" class="lang-content">
-        <div class="hero"><h1>Where professionals meet</h1><p>Geolocation • Smart contracts • AI assistant</p></div>
-        <div id="feedSectionEn"><h2 class="section-title">📌 Feed nearby</h2><div id="feedListEn" class="cards-grid">Loading...</div></div>
-        <div id="createSectionEn" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">📝 New post</h3><div class="form-group"><input type="text" id="adTitleEn" placeholder="Title"></div><div class="form-group"><textarea id="adDescEn" rows="2" placeholder="Description..."></textarea></div><div class="form-group"><input type="text" id="adCompanyEn" placeholder="Company/Name"></div><div class="form-group"><select id="adTypeEn"><option value="job">🔹 Hiring</option><option value="resume">🔸 Looking for job</option></select></div><div class="form-group"><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="isPaidEn"> 📢 Boost (top feed)</label></div><button id="publishBtnEn" class="btn btn-primary">Publish</button></div></div>
-        <div id="profileSectionEn" style="display:none;"><div class="form-card"><h3 style="color:#e8491d">👤 My profile</h3><div id="profileInfoEn"></div><button id="logoutBtnEn" class="btn">Logout</button></div></div>
+
+    <!-- СТРАНИЦА 2: ДВА СТОЛА -->
+    <div id="pageTwoTables" class="page">
+        <div class="two-columns">
+            <!-- Левый стол -->
+            <div class="form-card">
+                <h2 id="leftTableTitle" style="color:#e8491d; text-align:center;">📄 Стол 1. Анкета</h2>
+                <p id="leftTableSub" style="text-align:center; margin-bottom:1rem;">Заполните для себя или компании</p>
+                <div class="form-group"><input type="text" id="fullName" placeholder="Имя / Название компании"></div>
+                <div class="form-group"><input type="text" id="jobType" placeholder="Должность / Вид работ"></div>
+                <div class="form-group"><input type="text" id="location" placeholder="Город / Страна"></div>
+                <div class="form-group"><textarea id="cvText" rows="3" placeholder="CV / О компании (опыт, проекты)"></textarea></div>
+                <div class="form-group"><input type="number" id="salaryExpected" placeholder="Оплата труда (€ в месяц)"></div>
+                <div class="form-group"><textarea id="additionalTerms" rows="2" placeholder="Дополнительные условия / пожелания (страховка, обучение, топливо)"></textarea></div>
+                <div class="form-group">
+                    <label id="photoLabel">📸 Фото (обязательно)</label>
+                    <div><img id="photoPreview" class="photo-preview" style="display:none;"></div>
+                    <button id="takePhotoBtn" class="btn" type="button">📸 Сделать фото</button>
+                    <button id="removePhotoBtn" class="btn" type="button" style="display:none;">🗑 Удалить фото</button>
+                </div>
+                <div class="form-group">
+                    <label id="videoLabel">🔗 Ссылка для видеозвонков (Zoom / Google Meet)</label>
+                    <input type="text" id="videoLink" placeholder="https://zoom.us/j/... или https://meet.google.com/...">
+                    <button id="howToVideoBtn" class="btn" style="margin-top:4px;">❓ Как это сделать?</button>
+                </div>
+                <button id="createResumeBtn" class="btn btn-primary">Сохранить анкету</button>
+                <button id="smartContractBtn" class="btn" style="margin-top:0.5rem;">📄 Предложить смарт‑контракт</button>
+                <div class="contract-note" id="leftContractNote">💡 Смарт‑контракт: месяц, автопродление, при невыполнении — минимальная зарплата по закону.</div>
+            </div>
+
+            <!-- Правый стол -->
+            <div class="form-card">
+                <h2 id="rightTableTitle" style="color:#e8491d; text-align:center;">🧩 Стол 2. Живая потребность / Супер‑способность</h2>
+                <p id="rightTableDesc" style="text-align:center; margin-bottom:1rem;">Опишите свои любые суперспособности или суперпотребности — не замыкаясь на стандартных квалификациях и дипломах.</p>
+                <p id="rightTableExample" style="text-align:center; margin-bottom:1rem; font-size:0.9rem;">Например: «могу организовать команду с нуля за две недели», «нужен инвестор, который верит в идею, а не в бумаги», «умею договариваться там, где юристы бессильны».</p>
+                <div id="emptyStool" class="empty-stool">
+                    <div style="font-size:3rem;">📂</div>
+                    <div id="stoolHint" style="font-size:1rem; font-weight:500;">Нажмите или перетащите файл (TXT)</div>
+                    <div id="stoolSubHint" style="font-size:0.85rem; opacity:0.8;">Опишите свою уникальность — без шаблонов</div>
+                </div>
+                <textarea id="stoolTextInput" style="display:none; margin-top:1rem;" rows="5" placeholder="Опишите вашу настоящую потребность или выдающуюся способность..."></textarea>
+                <button id="stoolSaveBtn" style="display:none; margin-top:1rem;" class="btn btn-primary">Опубликовать кейс</button>
+                <div id="stoolStatus" style="margin-top:1rem; font-size:0.8rem;"></div>
+            </div>
+        </div>
     </div>
-    <footer>© 2025 HM&SR • Smart contracts (Polygon/SKALE demo) • AI matching</footer>
+    <footer>
+        <div id="footer-ru" style="display: block;">
+            <a href="privacy.html">Политика конфиденциальности</a> |
+            <a href="terms.html">Условия использования</a> |
+            <a href="robots.txt" target="_blank">robots.txt</a> |
+            <a href="sitemap.xml" target="_blank">sitemap.xml</a> |
+            <a href="humans.txt" target="_blank">humans.txt</a>
+        </div>
+        <div id="footer-en" style="display: none;">
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="terms.html">Terms of Use</a> |
+            <a href="robots.txt" target="_blank">robots.txt</a> |
+            <a href="sitemap.xml" target="_blank">sitemap.xml</a> |
+            <a href="humans.txt" target="_blank">humans.txt</a>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.7rem;">© 2025 HM&SR — All rights reserved</div>
+    </footer>
 </div>
+
 <div class="open-chat-btn" id="openChatBtn">💬</div>
-<div class="chatbot-widget" id="chatbotWidget"><div class="chat-header"><span>🤖 HR-бот</span><span id="closeChatBtn" style="cursor:pointer;">✖️</span></div><div class="chat-messages" id="chatMessages"><div>👋 Привет! Я помогу найти работу или сотрудника. Расскажи, кого ищешь?</div></div><div class="chat-input-area"><input type="text" id="chatInput" placeholder="Напиши..."><button id="chatSendBtn">➤</button></div></div>
+<div class="chatbot-widget" id="chatbotWidget">
+    <div class="chat-header"><span>🤖 HR-бот</span><span id="closeChatBtn" style="cursor:pointer;">✖️</span></div>
+    <div class="chat-messages" id="chatMessages"><div>👋 Привет! Я помогу составить анкету или кейс.</div></div>
+    <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Напиши..."><button id="chatSendBtn">➤</button></div>
+</div>
 
 <script>
-    // ГЛОБАЛЬНОЕ СОСТОЯНИЕ
-    let currentUser = JSON.parse(localStorage.getItem('hm_sr_user')) || null;
-    let ads = JSON.parse(localStorage.getItem('hm_sr_ads')) || [];
-    let currentLang = 'ru';
-    let userLocation = null;
-    let deferredPrompt;
-
-    // ДЕМО-ДАННЫЕ (если пусто)
-    if (ads.length === 0) {
-        ads = [
-            { id: 1, title: "Ищем архитектора-дизайнера", desc: "Опыт работы в Revit, SketchUp. Проекты жилых интерьеров. Гибкий график, удаленка.", company: "HM&AD Studio", type: "job", isPaid: true, userId: "demo@hmsr.com", lat: 55.751244, lng: 37.618423, createdAt: Date.now() - 3600000 },
-            { id: 2, title: "Frontend разработчик (React)", desc: "Создание PWA, интеграция с блокчейн-контрактами. Знание Web3.js приветствуется.", company: "TechStart", type: "job", isPaid: true, userId: "demo@hmsr.com", lat: 55.755864, lng: 37.617698, createdAt: Date.now() - 7200000 },
-            { id: 3, title: "Ищу работу: Project Manager", desc: "Сертификация PMP, опыт в IT и строительстве. Готов к релокации.", company: "Алексей С.", type: "resume", isPaid: false, userId: "demo@hmsr.com", lat: 55.747293, lng: 37.618385, createdAt: Date.now() - 10800000 },
-            { id: 4, title: "HR-специалист в агентство", desc: "Подбор персонала в IT и креативные индустрии. Зарплата + бонусы.", company: "StaffMatch", type: "job", isPaid: false, userId: "demo@hmsr.com", lat: 55.758699, lng: 37.619212, createdAt: Date.now() - 14400000 }
-        ];
-        localStorage.setItem('hm_sr_ads', JSON.stringify(ads));
-    }
-
-    // ГЕОЛОКАЦИЯ
-    function getLocation() {
-        if ("geolocation" in navigator) {
-            navigator.geolocation.getCurrentPosition(pos => {
-                userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-                localStorage.setItem('hm_sr_location', JSON.stringify(userLocation));
-                renderFeed();
-            }, err => console.warn("geo error", err));
+    (function(){
+        // ---------- EMAIL (строгий запрос) ----------
+        let currentUserEmail = localStorage.getItem('hm_sr_user');
+        if (!currentUserEmail) {
+            let email = prompt("Введите ваш email для входа:\n(он нужен для связи и сохранения анкет)");
+            while (!email || !email.includes('@')) {
+                email = prompt("Некорректный email. Введите email:");
+            }
+            localStorage.setItem('hm_sr_user', email);
+            currentUserEmail = email;
         }
-    }
+        document.getElementById('mainContainer').style.display = 'block';
 
-    // ВСПОМОГАТЕЛЬНЫЕ
-    function distance(lat1, lon1, lat2, lon2) {
-        let R = 6371;
-        let dLat = (lat2 - lat1) * Math.PI / 180;
-        let dLon = (lon2 - lon1) * Math.PI / 180;
-        let a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-        let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        return (R * c).toFixed(1);
-    }
+        // ---------- ДАННЫЕ (localStorage) ----------
+        let resumes = JSON.parse(localStorage.getItem('hmsr_resumes')) || [];
+        let cases = JSON.parse(localStorage.getItem('hmsr_cases')) || [];
+        let currentLang = 'ru';
+        let currentSearchKeyword = '';
+        let currentSearchType = null;
+        let userVideoLink = localStorage.getItem('hm_sr_video_link') || '';
+        if(userVideoLink && document.getElementById('videoLink')) document.getElementById('videoLink').value = userVideoLink;
 
-    function escapeHtml(str) { 
-        if(!str) return ''; 
-        return str.replace(/[&<>]/g, function(m){
-            if(m==='&') return '&amp;'; 
-            if(m==='<') return '&lt;'; 
-            if(m==='>') return '&gt;'; 
-            return m;
-        }); 
-    }
+        // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
+        function escapeHtml(s) { if(!s) return ''; return s.replace(/[&<>]/g, m => m==='&'?'&amp;': m==='<'?'&lt;': '&gt;'); }
 
-    // ОБЪЯВЛЕНИЯ
-    function publishAd(title, desc, company, type, isPaid) {
-        if (!currentUser) { alert(currentLang === 'ru' ? "Авторизуйтесь" : "Login first"); return false; }
-        
-        let location = userLocation || { lat: 55.751244, lng: 37.618423 };
-        let newAd = {
-            id: Date.now(),
-            title, desc, company, type,
-            isPaid: !!isPaid,
-            userId: currentUser.email,
-            lat: location.lat,
-            lng: location.lng,
-            createdAt: Date.now()
+        function getCombinedFeed() {
+            let items = [];
+            resumes.forEach(r => items.push({ type: 'resume', data: r, createdAt: r.createdAt || 0 }));
+            cases.forEach(c => items.push({ type: 'case', data: c, createdAt: c.createdAt || 0 }));
+            items.sort((a,b) => b.createdAt - a.createdAt);
+            return items;
+        }
+
+        function filterByKeyword(items, keyword, typeFilter) {
+            let filtered = items;
+            if (keyword) {
+                filtered = filtered.filter(item => {
+                    let text = '';
+                    if (item.type === 'resume') text = (item.data.name + ' ' + item.data.jobType + ' ' + item.data.cv).toLowerCase();
+                    else text = (item.data.title + ' ' + (item.data.jobType || '') + ' ' + item.data.desc).toLowerCase();
+                    return text.includes(keyword.toLowerCase());
+                });
+            }
+            if (typeFilter) {
+                filtered = filtered.filter(item => item.type === typeFilter);
+            }
+            return filtered;
+        }
+
+        function isMatch(resume, caseItem) {
+            if (!resume.jobType || !caseItem.jobType) return false;
+            if (resume.jobType.toLowerCase() !== caseItem.jobType.toLowerCase()) return false;
+            if (!resume.location || !caseItem.location) return false;
+            if (resume.location.toLowerCase() !== caseItem.location.toLowerCase()) return false;
+            let salR = resume.salaryExpected || 0;
+            let salC = caseItem.budget || 0;
+            return Math.abs(salR - salC) <= 1000;
+        }
+
+        function findMatches() {
+            let matches = [];
+            for (let r of resumes) {
+                for (let c of cases) {
+                    if (isMatch(r, c)) {
+                        matches.push({ resume: r, case: c });
+                    }
+                }
+            }
+            return matches;
+        }
+
+        // ---------- ОТРИСОВКА ЗАГЛУШЕК (8 карточек, переключаемые) ----------
+        function renderPlaceholders() {
+            let container = document.getElementById('placeholderGrid');
+            if (!container) return;
+            let cards = [];
+            for (let i = 0; i < 8; i++) {
+                let isVacancy = (i % 2 === 0);
+                let title = isVacancy ? (currentLang === 'ru' ? 'Вакансия' : 'Vacancy') : (currentLang === 'ru' ? 'Специалист' : 'Specialist');
+                let icon = isVacancy ? '💼' : '👤';
+                let cardClass = (i % 2 === 0) ? 'glass-card-light' : 'glass-card-dark';
+                cards.push(`
+                    <div class="glass-card ${cardClass}" style="text-align:center;">
+                        <div style="font-size:2rem; margin-bottom:0.5rem;">${icon}</div>
+                        <div style="font-weight:bold;">${title}</div>
+                    </div>
+                `);
+            }
+            container.innerHTML = cards.join('');
+        }
+
+        // ---------- ОТРИСОВКА РЕЗУЛЬТАТОВ (поиск, подбор) ----------
+        function renderResults(resultsArray, titleText) {
+            let container = document.getElementById('resultsList');
+            let titleEl = document.getElementById('resultsTitle');
+            if (!container) return;
+            if (!resultsArray || resultsArray.length === 0) {
+                container.innerHTML = `<div class="glass-card">${currentLang === 'ru' ? 'Ничего не найдено' : 'Nothing found'}</div>`;
+                titleEl.style.display = 'none';
+                return;
+            }
+            titleEl.style.display = 'block';
+            titleEl.innerText = titleText;
+            container.innerHTML = resultsArray.map(item => {
+                if (item.type === 'resume') {
+                    let r = item.data;
+                    return `<div class="glass-card">
+                        <strong>${escapeHtml(r.name)}</strong><br>
+                        💼 ${escapeHtml(r.jobType)}<br>
+                        📍 ${escapeHtml(r.location)}<br>
+                        💰 ${r.salaryExpected} €<br>
+                        📝 ${escapeHtml(r.cv.substring(0,80))}...<br>
+                        <button class="btn" onclick="alert('${currentLang === 'ru' ? 'Связаться: ' + (r.userId || 'email скрыт') : 'Contact: ' + (r.userId || 'hidden')}')">${currentLang === 'ru' ? 'Связаться' : 'Contact'}</button>
+                        <button class="btn" onclick="makeVideoCall()">🎥 Видеозвонок</button>
+                        <button class="btn btn-primary" onclick="proposeSmartContract('resume', ${r.id})">${currentLang === 'ru' ? '💡 Смарт‑контракт' : '💡 Smart contract'}</button>
+                    </div>`;
+                } else if (item.type === 'case') {
+                    let c = item.data;
+                    return `<div class="glass-card">
+                        <strong>${escapeHtml(c.title)}</strong><br>
+                        💼 ${escapeHtml(c.jobType) || '—'}<br>
+                        📍 ${escapeHtml(c.location) || '—'}<br>
+                        💰 ${c.budget || 0} €<br>
+                        📝 ${escapeHtml(c.desc.substring(0,80))}...<br>
+                        <button class="btn" onclick="alert('${currentLang === 'ru' ? 'Связаться: ' + (c.userId || 'email скрыт') : 'Contact: ' + (c.userId || 'hidden')}')">${currentLang === 'ru' ? 'Связаться' : 'Contact'}</button>
+                        <button class="btn" onclick="makeVideoCall()">🎥 Видеозвонок</button>
+                        <button class="btn btn-primary" onclick="proposeSmartContract('case', ${c.id})">${currentLang === 'ru' ? '💡 Смарт‑контракт' : '💡 Smart contract'}</button>
+                    </div>`;
+                } else if (item.resume && item.case) {
+                    return `<div class="glass-card" style="border-left-color: #2ecc71;">
+                        <div class="match-badge" style="background:#2ecc7120; color:#2ecc71;">🤝 ${currentLang === 'ru' ? 'Совпадение' : 'Match'}</div>
+                        <strong>${escapeHtml(item.resume.name)}</strong> ↔️ <strong>${escapeHtml(item.case.title)}</strong><br>
+                        💼 ${escapeHtml(item.resume.jobType)}<br>
+                        📍 ${escapeHtml(item.resume.location)}<br>
+                        💰 ${item.resume.salaryExpected} € / ${item.case.budget} €<br>
+                        <button class="btn" onclick="alert('${currentLang === 'ru' ? 'Связаться с парой' : 'Contact pair'}')">${currentLang === 'ru' ? 'Обсудить пару' : 'Discuss pair'}</button>
+                        <button class="btn btn-primary" onclick="proposeSmartContract('match', {rid: ${item.resume.id}, cid: ${item.case.id}})">${currentLang === 'ru' ? '💡 Предложить смарт‑контракт' : '💡 Propose smart contract'}</button>
+                    </div>`;
+                }
+                return '';
+            }).join('');
+        }
+
+        // Поиск по ключевому слову
+        function performSearch(type) {
+            let keyword = prompt(currentLang === 'ru' ? 'Введите ключевое слово (например, управление):' : 'Enter keyword (e.g., management):');
+            if (!keyword) return;
+            let allItems = getCombinedFeed();
+            let filtered = filterByKeyword(allItems, keyword, type);
+            renderResults(filtered, currentLang === 'ru' ? 'Результаты поиска' : 'Search results');
+        }
+
+        document.getElementById('searchJobBtn')?.addEventListener('click', () => performSearch('resume'));
+        document.getElementById('searchEmployeeBtn')?.addEventListener('click', () => performSearch('case'));
+        document.getElementById('autoMatchBtn')?.addEventListener('click', () => {
+            let matches = findMatches();
+            if (matches.length === 0) {
+                document.getElementById('resultsTitle').style.display = 'none';
+                document.getElementById('resultsList').innerHTML = `<div class="glass-card">${currentLang === 'ru' ? 'Совпадений не найдено. Создайте анкеты и кейсы.' : 'No matches found. Create resumes and cases.'}</div>`;
+                return;
+            }
+            renderResults(matches, currentLang === 'ru' ? '🤝 Найденные пары' : '🤝 Found pairs');
+        });
+        document.getElementById('resetSearchBtn')?.addEventListener('click', () => {
+            document.getElementById('resultsTitle').style.display = 'none';
+            document.getElementById('resultsList').innerHTML = '';
+        });
+
+        // Смарт-контракт (глобальная функция)
+        window.proposeSmartContract = function(type, idOrObj) {
+            let amount = 0, job = '';
+            if (type === 'resume') {
+                let r = resumes.find(r => r.id === idOrObj);
+                if (!r) return;
+                amount = r.salaryExpected || 0;
+                job = r.jobType;
+            } else if (type === 'case') {
+                let c = cases.find(c => c.id === idOrObj);
+                if (!c) return;
+                amount = c.budget || 0;
+                job = c.jobType;
+            } else if (type === 'match') {
+                let r = resumes.find(r => r.id === idOrObj.rid);
+                let c = cases.find(c => c.id === idOrObj.cid);
+                if (!r || !c) return;
+                amount = Math.max(r.salaryExpected || 0, c.budget || 0);
+                job = r.jobType;
+            }
+            let msg = currentLang === 'ru' 
+                ? `📜 Смарт-контракт на месяц:\nДолжность: ${job}\nОплата: ${amount} €\nУсловия: если работа не выполнена — минимальная зарплата по закону.\nАвтоматическое продление.\n\nПодтвердить?`
+                : `📜 Smart contract for 1 month:\nPosition: ${job}\nPayment: ${amount} €\nIf not completed — minimum legal salary.\nAuto-renewal.\n\nConfirm?`;
+            if (confirm(msg)) {
+                alert(currentLang === 'ru' ? 'Смарт-контракт зафиксирован (демо).' : 'Smart contract recorded (demo).');
+                console.log('Contract signed', { type, idOrObj, user: currentUserEmail });
+            }
         };
-        ads.push(newAd);
-        localStorage.setItem('hm_sr_ads', JSON.stringify(ads));
-        renderFeed();
-        return true;
-    }
 
-    function renderFeed() {
-        let container = currentLang === 'ru' ? document.getElementById('feedList') : document.getElementById('feedListEn');
-        if (!container) return;
-        let sorted = [...ads].sort((a,b) => (b.isPaid - a.isPaid) || (b.createdAt - a.createdAt));
-        if (userLocation) {
-            sorted.forEach(ad => { ad.dist = distance(userLocation.lat, userLocation.lng, ad.lat, ad.lng); });
-        } else {
-            sorted.forEach(ad => { ad.dist = null; });
+        window.makeVideoCall = function() {
+            let link = document.getElementById('videoLink') ? document.getElementById('videoLink').value : localStorage.getItem('hm_sr_video_link');
+            if (!link) {
+                alert(currentLang === 'ru' ? 'Сначала укажите ссылку на видеозвонок в анкете (левая колонка).' : 'Please set your video call link in the left column.');
+                return;
+            }
+            window.open(link, '_blank');
+        };
+
+        // Сохранение анкеты (левый стол)
+        function saveResume() {
+            let name = document.getElementById('fullName').value;
+            let jobType = document.getElementById('jobType').value;
+            let location = document.getElementById('location').value;
+            let cv = document.getElementById('cvText').value;
+            let salary = parseInt(document.getElementById('salaryExpected').value) || 0;
+            let additional = document.getElementById('additionalTerms').value;
+            let photo = localStorage.getItem('tmp_photo') || '';
+            if (!name || !jobType || !location || !cv || !photo) {
+                alert(currentLang === 'ru' ? 'Заполните все поля и обязательно сделайте фото' : 'Fill all fields and take a photo');
+                return;
+            }
+            let newResume = {
+                id: Date.now(),
+                name, jobType, location, cv, salaryExpected: salary, additional, photo,
+                createdAt: Date.now(), userId: currentUserEmail
+            };
+            resumes.push(newResume);
+            localStorage.setItem('hmsr_resumes', JSON.stringify(resumes));
+            alert(currentLang === 'ru' ? 'Анкета сохранена!' : 'Resume saved!');
+            document.getElementById('fullName').value = '';
+            document.getElementById('jobType').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('cvText').value = '';
+            document.getElementById('salaryExpected').value = '';
+            document.getElementById('additionalTerms').value = '';
+            localStorage.removeItem('tmp_photo');
+            document.getElementById('photoPreview').style.display = 'none';
+            document.getElementById('removePhotoBtn').style.display = 'none';
         }
-        
-        if (sorted.length === 0) { 
-            container.innerHTML = '<div class="object-card">' + (currentLang === 'ru' ? 'Нет объявлений. Создайте первое!' : 'No posts. Create first!') + '</div>'; 
-            return; 
+        document.getElementById('createResumeBtn')?.addEventListener('click', saveResume);
+
+        // Фото с камеры
+        let stream = null;
+        document.getElementById('takePhotoBtn')?.addEventListener('click', async () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Ваш браузер не поддерживает камеру');
+                return;
+            }
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                const modal = document.createElement('div');
+                modal.className = 'camera-modal';
+                modal.innerHTML = `
+                    <div class="camera-box">
+                        <video id="cameraVideo" autoplay style="max-width:100%; border-radius:20px;"></video>
+                        <div style="margin-top:1rem; display:flex; gap:1rem; justify-content:center;">
+                            <button id="captureBtn" class="btn btn-primary">📸 Снять кадр</button>
+                            <button id="closeCameraBtn" class="btn">Закрыть</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                const video = modal.querySelector('#cameraVideo');
+                video.srcObject = stream;
+                modal.querySelector('#captureBtn').onclick = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    canvas.getContext('2d').drawImage(video, 0, 0);
+                    const dataUrl = canvas.toDataURL('image/jpeg');
+                    localStorage.setItem('tmp_photo', dataUrl);
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = dataUrl;
+                    preview.style.display = 'block';
+                    document.getElementById('removePhotoBtn').style.display = 'inline-block';
+                    stream.getTracks().forEach(track => track.stop());
+                    modal.remove();
+                };
+                modal.querySelector('#closeCameraBtn').onclick = () => {
+                    if(stream) stream.getTracks().forEach(track => track.stop());
+                    modal.remove();
+                };
+            } catch(e) { alert('Ошибка доступа к камере: '+e.message); }
+        });
+        document.getElementById('removePhotoBtn')?.addEventListener('click', () => {
+            localStorage.removeItem('tmp_photo');
+            document.getElementById('photoPreview').style.display = 'none';
+            document.getElementById('removePhotoBtn').style.display = 'none';
+        });
+        if(localStorage.getItem('tmp_photo')) {
+            let preview = document.getElementById('photoPreview');
+            preview.src = localStorage.getItem('tmp_photo');
+            preview.style.display = 'block';
+            document.getElementById('removePhotoBtn').style.display = 'inline-block';
         }
-        
-        container.innerHTML = sorted.map(ad => `
-            <div class="object-card">
-                <strong>${escapeHtml(ad.title)}</strong><br>
-                ${escapeHtml(ad.desc)}<br>
-                🏢 ${escapeHtml(ad.company)}<br>
-                <span class="distance-badge">📍 ${ad.dist ? ad.dist + ' км' : (currentLang === 'ru' ? 'локация определена' : 'location set')}</span>
-                ${ad.isPaid ? '<span style="color:#e8491d; margin-left:8px;">⭐ ' + (currentLang === 'ru' ? 'Платное' : 'Boosted') + '</span>' : ''}
-                <div style="font-size:0.7rem; margin-top:6px;">${ad.type === 'job' ? (currentLang === 'ru' ? '🔹 Вакансия' : '🔹 Job') : (currentLang === 'ru' ? '🔸 Резюме' : '🔸 Resume')}</div>
-            </div>
-        `).join('');
-    }
 
-    // АВТОРИЗАЦИЯ
-    function showAuthModal() {
-        let email = prompt(currentLang === 'ru' ? "Введите email для входа/регистрации:" : "Enter email to login/register:");
-        if (email && email.includes('@')) {
-            currentUser = { email, role: 'user' };
-            localStorage.setItem('hm_sr_user', JSON.stringify(currentUser));
-            alert(currentLang === 'ru' ? `Добро пожаловать, ${email}` : `Welcome, ${email}`);
-            getLocation();
-            renderFeed();
-            showSection('feed');
-            updateProfileInfo();
-        } else if(email) {
-            alert(currentLang === 'ru' ? "Некорректный email" : "Invalid email");
-            showAuthModal();
-        }
-    }
+        // Правый стол (кейс)
+        const stoolDiv = document.getElementById('emptyStool');
+        const stoolText = document.getElementById('stoolTextInput');
+        const stoolSaveBtn = document.getElementById('stoolSaveBtn');
+        stoolDiv.addEventListener('click', () => {
+            stoolDiv.style.display = 'none';
+            stoolText.style.display = 'block';
+            stoolSaveBtn.style.display = 'block';
+        });
+        stoolSaveBtn.addEventListener('click', () => {
+            let content = stoolText.value.trim();
+            if(!content) return;
+            let title = content.split('\n')[0].substring(0,50);
+            let desc = content.length>500 ? content.substring(0,500)+'...' : content;
+            let newCase = { id: Date.now(), title, desc, needs: '', jobType: 'не указано', budget: 0, location: 'не указано', additional: '', createdAt: Date.now(), userId: currentUserEmail };
+            cases.push(newCase);
+            localStorage.setItem('hmsr_cases', JSON.stringify(cases));
+            stoolText.value = '';
+            stoolText.style.display = 'none';
+            stoolSaveBtn.style.display = 'none';
+            stoolDiv.style.display = 'flex';
+            alert(currentLang === 'ru' ? 'Кейс опубликован!' : 'Case published!');
+        });
+        stoolDiv.addEventListener('dragover', e=>{ e.preventDefault(); stoolDiv.classList.add('drag-over'); });
+        stoolDiv.addEventListener('dragleave', ()=>stoolDiv.classList.remove('drag-over'));
+        stoolDiv.addEventListener('drop', e=>{
+            e.preventDefault();
+            stoolDiv.classList.remove('drag-over');
+            let file = e.dataTransfer.files[0];
+            if(file && file.name.endsWith('.txt')){
+                let reader = new FileReader();
+                reader.onload = ev => {
+                    stoolText.value = ev.target.result;
+                    stoolDiv.style.display = 'none';
+                    stoolText.style.display = 'block';
+                    stoolSaveBtn.style.display = 'block';
+                };
+                reader.readAsText(file,'UTF-8');
+            } else alert('Поддерживаются только .txt файлы');
+        });
 
-    function logout() {
-        currentUser = null;
-        localStorage.removeItem('hm_sr_user');
-        renderFeed();
-        showSection('feed');
-        updateProfileInfo();
-        showAuthModal();
-    }
+        // Инструкция для видеозвонка
+        document.getElementById('howToVideoBtn')?.addEventListener('click', () => {
+            alert(currentLang === 'ru' 
+                ? "1. Откройте Zoom или Google Meet\n2. Создайте постоянную встречу (Personal Meeting ID)\n3. Скопируйте ссылку\n4. Вставьте её в поле выше\nПосле этого кнопка 🎥 будет открывать эту ссылку."
+                : "1. Open Zoom or Google Meet\n2. Create a permanent meeting (Personal Meeting ID)\n3. Copy the link\n4. Paste it above\nThen the 🎥 button will open it.");
+        });
+        document.getElementById('videoLink')?.addEventListener('change', (e) => {
+            localStorage.setItem('hm_sr_video_link', e.target.value);
+        });
 
-    function updateProfileInfo() {
-        let profileDiv = currentLang === 'ru' ? document.getElementById('profileInfo') : document.getElementById('profileInfoEn');
-        if (profileDiv) {
-            if (currentUser) {
-                profileDiv.innerHTML = `<strong>${currentUser.email}</strong><br>${currentLang === 'ru' ? 'Роль: Соискатель/Работодатель' : 'Role: Applicant/Employer'}<br>📍 ${currentLang === 'ru' ? 'Геолокация включена' : 'Geolocation enabled'}`;
-            } else {
-                profileDiv.innerHTML = currentLang === 'ru' ? "Не авторизован. Нажмите Выйти и войдите заново." : "Not logged in. Click Logout and login again.";
+        // Переключение страниц
+        function showPage(page) {
+            document.getElementById('pageFeed').classList.toggle('active', page === 'feed');
+            document.getElementById('pageTwoTables').classList.toggle('active', page === 'twotables');
+            if (page === 'feed') {
+                document.getElementById('resultsTitle').style.display = 'none';
+                document.getElementById('resultsList').innerHTML = '';
             }
         }
-    }
+        document.getElementById('navFeedBtn').onclick = () => showPage('feed');
+        document.getElementById('navTwoTablesBtn').onclick = () => showPage('twotables');
 
-    // НАВИГАЦИЯ
-    function showSection(section) {
-        document.getElementById('feedSection').style.display = section === 'feed' ? 'block' : 'none';
-        document.getElementById('createSection').style.display = section === 'create' ? 'block' : 'none';
-        document.getElementById('profileSection').style.display = section === 'profile' ? 'block' : 'none';
-        if (currentLang === 'en') {
-            document.getElementById('feedSectionEn').style.display = section === 'feed' ? 'block' : 'none';
-            document.getElementById('createSectionEn').style.display = section === 'create' ? 'block' : 'none';
-            document.getElementById('profileSectionEn').style.display = section === 'profile' ? 'block' : 'none';
+        // ---------- ПОЛНОЕ ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ (все кнопки, тексты, плейсхолдеры) ----------
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+
+            // тексты на первой странице
+            document.getElementById('heroTitle').innerText = lang === 'ru' ? 'Встреча профессионалов' : 'Where professionals meet';
+            document.getElementById('heroSub').innerText = lang === 'ru' ? 'Геолокация. Смарт‑контракты на месяц. Подбор пар' : 'Geolocation. Monthly smart contracts. Pair matching';
+            document.getElementById('searchJobTitle').innerText = lang === 'ru' ? '🔍 Поиск работы' : '🔍 Job search';
+            document.getElementById('searchJobExample').innerText = lang === 'ru' ? 'Пример: уборка, управление, разработка' : 'Example: cleaning, management, development';
+            document.getElementById('searchJobHint').innerText = lang === 'ru' ? 'по ключевым словам' : 'by keywords';
+            document.getElementById('searchEmployeeTitle').innerText = lang === 'ru' ? '💼 Поиск сотрудника' : '💼 Employee search';
+            document.getElementById('searchEmployeeExample').innerText = lang === 'ru' ? 'Пример: водитель, программист, дизайнер' : 'Example: driver, programmer, designer';
+            document.getElementById('searchEmployeeHint').innerText = lang === 'ru' ? 'по ключевым словам' : 'by keywords';
+            document.getElementById('autoMatchTitle').innerText = lang === 'ru' ? '🧩 Автоматический подбор специалиста' : '🧩 Automatic specialist matching';
+            document.getElementById('autoMatchDesc').innerText = lang === 'ru' ? 'Подбор пары по профессии, локации, зарплате (разница до 1000€)' : 'Match by profession, location, salary (difference up to 1000€)';
+            document.getElementById('smartContractNote').innerText = lang === 'ru' ? '💡 Смарт‑контракт: пара на месяц. Если работа не выполнена — минимальная зарплата по закону. При согласии сторон — автоматическое продление.' : '💡 Smart contract: pair for a month. If work is not completed — minimum legal salary. Auto-renewal if both agree.';
+            document.getElementById('pwaBtnText').innerText = lang === 'ru' ? 'Установить приложение' : 'Install app';
+            document.getElementById('pwaInstruction').innerText = lang === 'ru' ? 'На iPhone: нажмите «Поделиться» → «На экран „Домой“»' : 'On iPhone: tap Share → "Add to Home Screen"';
+
+            // кнопки в шапке
+            document.getElementById('navFeedBtn').innerHTML = lang === 'ru' ? '📋 Лента' : '📋 Feed';
+            document.getElementById('navTwoTablesBtn').innerHTML = lang === 'ru' ? '📝 Два стола' : '📝 Two tables';
+
+            // кнопки поиска
+            document.getElementById('searchJobBtn').innerHTML = lang === 'ru' ? '🔎 Найти работу' : '🔎 Find job';
+            document.getElementById('searchEmployeeBtn').innerHTML = lang === 'ru' ? '🔎 Найти сотрудника' : '🔎 Find employee';
+            document.getElementById('autoMatchBtn').innerHTML = lang === 'ru' ? '🤝 Найти пару' : '🤝 Find pair';
+            document.getElementById('resetSearchBtn').innerHTML = lang === 'ru' ? '🔄 Сбросить' : '🔄 Reset';
+
+            // левый стол (анкета)
+            document.getElementById('leftTableTitle').innerText = lang === 'ru' ? '📄 Стол 1. Анкета' : '📄 Table 1. Resume';
+            document.getElementById('leftTableSub').innerText = lang === 'ru' ? 'Заполните для себя или компании' : 'Fill for yourself or a company';
+            document.getElementById('photoLabel').innerText = lang === 'ru' ? '📸 Фото (обязательно)' : '📸 Photo (required)';
+            document.getElementById('videoLabel').innerText = lang === 'ru' ? '🔗 Ссылка для видеозвонков (Zoom / Google Meet)' : '🔗 Video call link (Zoom / Google Meet)';
+            document.getElementById('leftContractNote').innerText = lang === 'ru' ? '💡 Смарт‑контракт: месяц, автопродление, при невыполнении — минимальная зарплата по закону.' : '💡 Smart contract: month, auto-renewal, if not completed — minimum legal salary.';
+            document.getElementById('createResumeBtn').innerText = lang === 'ru' ? 'Сохранить анкету' : 'Save resume';
+            document.getElementById('smartContractBtn').innerText = lang === 'ru' ? '📄 Предложить смарт‑контракт' : '📄 Propose smart contract';
+            document.getElementById('takePhotoBtn').innerText = lang === 'ru' ? '📸 Сделать фото' : '📸 Take photo';
+            document.getElementById('howToVideoBtn').innerText = lang === 'ru' ? '❓ Как это сделать?' : '❓ How to?';
+
+            // правый стол
+            document.getElementById('rightTableTitle').innerText = lang === 'ru' ? '🧩 Стол 2. Живая потребность / Супер‑способность' : '🧩 Table 2. Live need / Superpower';
+            document.getElementById('rightTableDesc').innerText = lang === 'ru' ? 'Опишите свои любые суперспособности или суперпотребности — не замыкаясь на стандартных квалификациях и дипломах.' : 'Describe your superpowers or super needs — not limited to standard qualifications and diplomas.';
+            document.getElementById('rightTableExample').innerText = lang === 'ru' ? 'Например: «могу организовать команду с нуля за две недели», «нужен инвестор, который верит в идею, а не в бумаги», «умею договариваться там, где юристы бессильны».' : 'Example: "I can build a team from scratch in two weeks", "need an investor who believes in the idea, not in papers", "I can negotiate where lawyers are powerless".';
+            document.getElementById('stoolHint').innerText = lang === 'ru' ? 'Нажмите или перетащите файл (TXT)' : 'Click or drag a file (TXT)';
+            document.getElementById('stoolSubHint').innerText = lang === 'ru' ? 'Опишите свою уникальность — без шаблонов' : 'Describe your uniqueness — no templates';
+            if (document.getElementById('stoolSaveBtn')) document.getElementById('stoolSaveBtn').innerText = lang === 'ru' ? 'Опубликовать кейс' : 'Publish case';
+
+            // подвал
+            document.getElementById('footer-ru').style.display = lang === 'ru' ? 'block' : 'none';
+            document.getElementById('footer-en').style.display = lang === 'en' ? 'block' : 'none';
+
+            // плейсхолдеры полей ввода
+            const fullNameInput = document.getElementById('fullName');
+            const jobTypeInput = document.getElementById('jobType');
+            const locationInput = document.getElementById('location');
+            const cvTextInput = document.getElementById('cvText');
+            const salaryInput = document.getElementById('salaryExpected');
+            const additionalTermsInput = document.getElementById('additionalTerms');
+            const videoLinkInput = document.getElementById('videoLink');
+            const stoolTextArea = document.getElementById('stoolTextInput');
+
+            if (fullNameInput) fullNameInput.placeholder = lang === 'ru' ? 'Имя / Название компании' : 'Name / Company name';
+            if (jobTypeInput) jobTypeInput.placeholder = lang === 'ru' ? 'Должность / Вид работ' : 'Position / Type of work';
+            if (locationInput) locationInput.placeholder = lang === 'ru' ? 'Город / Страна' : 'City / Country';
+            if (cvTextInput) cvTextInput.placeholder = lang === 'ru' ? 'CV / О компании (опыт, проекты)' : 'CV / About company (experience, projects)';
+            if (salaryInput) salaryInput.placeholder = lang === 'ru' ? 'Оплата труда (€ в месяц)' : 'Salary (€ per month)';
+            if (additionalTermsInput) additionalTermsInput.placeholder = lang === 'ru' ? 'Дополнительные условия / пожелания (страховка, обучение, топливо)' : 'Additional terms / wishes (insurance, education, fuel)';
+            if (videoLinkInput) videoLinkInput.placeholder = lang === 'ru' ? 'https://zoom.us/j/... или https://meet.google.com/...' : 'https://zoom.us/j/... or https://meet.google.com/...';
+            if (stoolTextArea) stoolTextArea.placeholder = lang === 'ru' ? 'Опишите вашу настоящую потребность или выдающуюся способность...' : 'Describe your real need or outstanding ability...';
+
+            // перерисовываем заглушки и очищаем результаты
+            renderPlaceholders();
+            document.getElementById('resultsTitle').style.display = 'none';
+            document.getElementById('resultsList').innerHTML = '';
         }
-        updateProfileInfo();
-    }
 
-    // ЧАТ-БОТ
-    function botResponse(message) {
-        let lower = message.toLowerCase();
-        if (lower.includes('вакансия') || lower.includes('работ') || lower.includes('job')) return "🔍 Поиск вакансий в вашем регионе. Уточните сферу? (IT, строительство, дизайн)";
-        if (lower.includes('сотрудник') || lower.includes('найти') || lower.includes('hire')) return "📢 Разместите платное объявление — оно будет выше в ленте.";
-        if (lower.includes('зарплата') || lower.includes('salary')) return "💰 Рекомендуем указать вилку зарплат. Умный контракт на Polygon зафиксирует условия автоматически.";
-        if (lower.includes('блокчейн') || lower.includes('blockchain')) return "⛓️ Смарт-контракты на SKALE (zero gas). Депозит, испытательный срок — всё в блокчейне.";
-        return "🤖 Я помогу найти работу или кадры. Попробуйте уточнить: вакансия, сотрудник, зарплата или блокчейн.";
-    }
-    
-    function addBotMessage(text, isUser = false) {
-        let container = document.getElementById('chatMessages');
-        let msgDiv = document.createElement('div');
-        msgDiv.style.textAlign = isUser ? 'right' : 'left';
-        msgDiv.style.background = isUser ? '#e8491d' : 'rgba(0,0,0,0.06)';
-        msgDiv.style.color = isUser ? 'white' : '#1a1a2a';
-        msgDiv.style.padding = '8px 14px';
-        msgDiv.style.borderRadius = '24px';
-        msgDiv.style.margin = '6px 0';
-        msgDiv.style.maxWidth = '85%';
-        msgDiv.style.display = 'inline-block';
-        msgDiv.innerText = text;
-        let wrapper = document.createElement('div');
-        wrapper.style.display = 'flex';
-        wrapper.style.justifyContent = isUser ? 'flex-end' : 'flex-start';
-        wrapper.appendChild(msgDiv);
-        container.appendChild(wrapper);
-        container.scrollTop = container.scrollHeight;
-    }
-
-    // PWA
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-    document.getElementById('pwaInstallIcon')?.addEventListener('click', async () => { 
-        if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt = null; } 
-        else alert(currentLang === 'ru' ? 'Chrome: ⋮ → Установить приложение' : 'Chrome: ⋮ → Install app'); 
-    });
-
-    // ЯЗЫК
-    function setLanguage(lang) {
-        currentLang = lang;
-        if (lang === 'ru') {
-            document.getElementById('ru-content').classList.add('active');
-            document.getElementById('en-content').classList.remove('active');
-        } else {
-            document.getElementById('ru-content').classList.remove('active');
-            document.getElementById('en-content').classList.add('active');
-        }
         document.querySelectorAll('.lang-btn').forEach(btn => {
-            if (btn.dataset.lang === lang) btn.classList.add('active');
-            else btn.classList.remove('active');
+            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
         });
-        document.getElementById('pwaBtnText').innerText = lang === 'ru' ? 'Установить приложение' : 'Install app';
-        
-        // Обновляем текст кнопок навигации
-        const navBtns = document.querySelectorAll('.nav-btn');
-        if (navBtns[0]) navBtns[0].innerText = lang === 'ru' ? '📋 Лента' : '📋 Feed';
-        if (navBtns[1]) navBtns[1].innerText = lang === 'ru' ? '➕ Создать' : '➕ Create';
-        if (navBtns[2]) navBtns[2].innerText = lang === 'ru' ? '👤 Профиль' : '👤 Profile';
-        
-        renderFeed();
-        showSection('feed');
-        updateProfileInfo();
-    }
-    
-    // ИНИЦИАЛИЗАЦИЯ
-    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
-    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', (e) => showSection(e.target.dataset.nav)));
-    document.getElementById('logoutBtn')?.addEventListener('click', logout);
-    document.getElementById('logoutBtnEn')?.addEventListener('click', logout);
-    
-    if (!currentUser) {
-        showAuthModal();
-    } else {
-        getLocation();
-    }
-    
-    setLanguage('ru');
-    
-    // ПУБЛИКАЦИЯ
-    document.getElementById('publishBtn')?.addEventListener('click', () => {
-        if (!currentUser) { showAuthModal(); return; }
-        let title = document.getElementById('adTitle').value;
-        let desc = document.getElementById('adDesc').value;
-        let company = document.getElementById('adCompany').value;
-        let type = document.getElementById('adType').value;
-        let paid = document.getElementById('isPaid').checked;
-        if(title && desc && company) { 
-            publishAd(title, desc, company, type, paid); 
-            document.getElementById('adTitle').value=''; 
-            document.getElementById('adDesc').value=''; 
-            document.getElementById('adCompany').value=''; 
-            alert(currentLang === 'ru' ? '✅ Опубликовано!' : '✅ Published!');
-            showSection('feed');
-        } else alert(currentLang === 'ru' ? "Заполните поля" : "Fill fields");
-    });
-    
-    document.getElementById('publishBtnEn')?.addEventListener('click', () => {
-        if (!currentUser) { showAuthModal(); return; }
-        let title = document.getElementById('adTitleEn').value;
-        let desc = document.getElementById('adDescEn').value;
-        let company = document.getElementById('adCompanyEn').value;
-        let type = document.getElementById('adTypeEn').value;
-        let paid = document.getElementById('isPaidEn').checked;
-        if(title && desc && company) { 
-            publishAd(title, desc, company, type, paid); 
-            document.getElementById('adTitleEn').value=''; 
-            document.getElementById('adDescEn').value=''; 
-            document.getElementById('adCompanyEn').value=''; 
-            alert('Published!');
-            showSection('feed');
-        } else alert("Fill fields");
-    });
-    
-    // ЧАТ
-    const chatWidget = document.getElementById('chatbotWidget');
-    document.getElementById('openChatBtn').onclick = () => chatWidget.style.display = 'flex';
-    document.getElementById('closeChatBtn').onclick = () => chatWidget.style.display = 'none';
-    document.getElementById('chatSendBtn').onclick = () => {
-        let input = document.getElementById('chatInput');
-        let msg = input.value.trim();
-        if(!msg) return;
-        addBotMessage(msg, true);
-        setTimeout(() => addBotMessage(botResponse(msg), false), 400);
-        input.value = '';
-    };
-    document.getElementById('chatInput').addEventListener('keypress', (e) => {
-        if(e.key === 'Enter') document.getElementById('chatSendBtn').click();
-    });
-    
-    // ФОН
-    const backgrounds = ['bg1.jpg', 'bg2.jpg', 'bg3.jpg', 'bg4.jpg', 'bg5.jpg'];
-    document.getElementById('bgLayer').style.backgroundImage = `url(${backgrounds[Math.floor(Math.random() * backgrounds.length)]})`;
-    
-    // SERVICE WORKER
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(e => console.warn); }
-    
-    renderFeed();
+
+        // PWA
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+        document.getElementById('pwaInstallIcon')?.addEventListener('click', () => {
+            if(deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+            else {
+                let msg = currentLang === 'ru' ? 'На iPhone: нажмите «Поделиться» → «На экран „Домой“»\nНа Android: ⋮ → «Установить приложение»' : 'On iPhone: tap Share → "Add to Home Screen"\nOn Android: ⋮ → "Install app"';
+                alert(msg);
+            }
+        });
+
+        // Чат
+        const chatWidget = document.getElementById('chatbotWidget');
+        document.getElementById('openChatBtn').onclick = () => chatWidget.style.display = 'flex';
+        document.getElementById('closeChatBtn').onclick = () => chatWidget.style.display = 'none';
+        document.getElementById('chatSendBtn').onclick = () => {
+            let input = document.getElementById('chatInput');
+            let msg = input.value.trim();
+            if(!msg) return;
+            let chatDiv = document.getElementById('chatMessages');
+            let userMsg = document.createElement('div'); userMsg.style.textAlign='right'; userMsg.style.background='#e8491d'; userMsg.style.color='white'; userMsg.style.padding='6px 12px'; userMsg.style.borderRadius='20px'; userMsg.style.margin='4px'; userMsg.innerText=msg;
+            chatDiv.appendChild(userMsg);
+            setTimeout(() => {
+                let botMsg = document.createElement('div'); botMsg.style.textAlign='left'; botMsg.style.background='rgba(0,0,0,0.05)'; botMsg.style.padding='6px 12px'; botMsg.style.borderRadius='20px'; botMsg.style.margin='4px'; botMsg.innerText = currentLang === 'ru' ? '🤖 Запрос принят.' : '🤖 Request received.';
+                chatDiv.appendChild(botMsg);
+                chatDiv.scrollTop = chatDiv.scrollHeight;
+            }, 300);
+            input.value = '';
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+        };
+
+        // Фон (без bg3.jpg)
+        const backgrounds = ['bg1.jpg', 'bg2.jpg', 'bg4.jpg', 'bg5.jpg'];
+        document.getElementById('bgLayer').style.backgroundImage = `url(${backgrounds[Math.floor(Math.random() * backgrounds.length)]})`;
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e=>console.warn);
+
+        // Инициализация
+        setLanguage('ru');
+        renderPlaceholders();
+    })();
 </script>
 </body>
 </html>

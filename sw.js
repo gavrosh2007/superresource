@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hmsr-offline-v1';
+const CACHE_NAME = 'hmsr-v2';
 const urlsToCache = [
   './',
   './index.html',
@@ -20,13 +20,8 @@ self.addEventListener('fetch', event => {
     caches.match(event.request)
       .then(response => response || fetch(event.request))
       .catch(() => {
-        if (event.request.url.includes('.jpg') || event.request.url.includes('.png')) {
-          return caches.match('./icon-192x192.png');
-        }
-        return new Response('Вы офлайн. Подключитесь к интернету для загрузки данных.', {
-          status: 503,
-          headers: { 'Content-Type': 'text/plain' }
-        });
+        if (event.request.url.match(/\.(jpg|png|svg)$/)) return caches.match('./icon-192x192.png');
+        return new Response('Offline: connect to internet', { status: 503 });
       })
   );
 });
@@ -34,9 +29,7 @@ self.addEventListener('fetch', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
-      keys.map(key => {
-        if (key !== CACHE_NAME) return caches.delete(key);
-      })
+      keys.map(key => { if (key !== CACHE_NAME) return caches.delete(key); })
     )).then(() => self.clients.claim())
   );
 });
